@@ -75,3 +75,4 @@ jobs:
         with:
           files: DarklandsPlus-*.zip
           body_path: docs/release_notes.md        # the release's text (edit it on GitHub afterwards if you like)
+          prerelease: ${{ contains(github.ref_name, '-') }}   # a beta (a tag like v1.6.1-beta1): marked Pre-release, so Latest stays the main release
