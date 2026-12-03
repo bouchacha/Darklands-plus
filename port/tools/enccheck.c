@@ -27,6 +27,7 @@ int game_mode(void) { return 0; } int ns_screen; int dos_no_writes;
 u32 native_far_ptr(NativeFn f, int a) { (void)f; (void)a; return 0; }
 void ovl_enter(int n) { (void)n; } void ovl_save(OvlSet *o) { (void)o; } void ovl_restore(const OvlSet *o) { (void)o; }
 int datamods_dirs(const char *sub, char out[][1200], int max) { (void)max; const char *m = getenv(strcasecmp(sub, "ENCOUNTERS") ? "ENC_MSG" : "ENC_DIR"); if (!m || (strcasecmp(sub, "MSGFILES") && strcasecmp(sub, "ENCOUNTERS"))) return 0; snprintf(out[0], 1200, "%s", m); return 1; }
+int datamods_cards_ok(void) { return 1; }
 int datamods_generation(void) { return 0; }
 void saves_on_loaded(void (*fn)(void)) { (void)fn; }
 void fixes_clamp_party_items(void) {}
