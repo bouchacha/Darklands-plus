@@ -1204,3 +1204,14 @@ covered and found, and what it could not check.
   With the fix on, F then Space fired once in the first 600 combat ticks; switched off it
   fired three times. Walk, Enter and selecting another member kept the arbalest ready; a
   ground click gave the flee order. Original retained the hand weapon's rate.
+- 2026-12-03, GitHub issue 48 (CATenWolde: crashes around a town's streets at night; his report zip, build 1365): exit 99
+  at card $NsStu00 (the poor scholar, a New encounters street card), stack 0617:006f/06a0 = file_open's fatal "cannot
+  open" (067ee) under msg_load (s043 150b:0293): the card was not in the open MSGFILES. Cause: merged_catalog wrote the
+  mods' MSGFILES to <mods folder>/.cache, the mods folder being mods_dir() = the game folder's; with darklands.exe in a
+  folder of its own the mods are found in dlp_prog_dir/mods (datamods_scan's third root) and the game folder may have no
+  mods folder at all, so MKDIR(.cache) failed, fopen failed, the redirect returned 0 and the game read its own MSGFILES.
+  Every new encounter in that layout ended the game. Reproduced on Linux (exe and mods in /home/claude/rc/progdir, the
+  game folder without mods/: uenc:0, utravel: the same exit 99 at $NwAcc00), fixed (the same steps: the card shown).
+  Now the mods folder is made first, dlp_data_dir/.cache is the second place, a failure is logged; and
+  encounters_offered asks datamods_cards_ok() (no mod has MSGFILES, or the merge exists), so a catalogue that cannot be
+  made leaves the new encounters out instead of stopping the game at the first.

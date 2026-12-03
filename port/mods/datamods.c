@@ -303,10 +303,22 @@ static const char *merged_catalog(const char *base_path, const char *catname)
         }
         closedir(dd);
     }
-    char md[1100], cache[1200]; mods_dir(md, sizeof md);
-    snprintf(cache, sizeof cache, "%s/.cache", md); MKDIR(cache);
-    snprintf(cached[ci], sizeof cached[ci], "%s/%s", cache, CATS[ci]);
-    FILE *f = fopen(cached[ci], "wb");
+    /* the merged catalogue is written to mods/.cache, and the mods folder made first: with darklands.exe in a folder of its
+       own, its mods are there and the game folder may have none, so .cache could not be made, the catalogue was never
+       written, the game read its own MSGFILES and stopped at the first new encounter's card (exit 99, GitHub issue 48).
+       Where that folder cannot be written, Darklands+'s own data folder; a failure is said in the log */
+    extern char dlp_data_dir[];
+    char md[1100], cache[1200]; mods_dir(md, sizeof md); MKDIR(md);
+    FILE *f = 0;
+    for (int at = 0; at < 2 && !f; at++) {
+        if (at == 0) snprintf(cache, sizeof cache, "%s/.cache", md);
+        else if (dlp_data_dir[0]) snprintf(cache, sizeof cache, "%s/.cache", dlp_data_dir);
+        else break;
+        MKDIR(cache);
+        snprintf(cached[ci], sizeof cached[ci], "%s/%s", cache, CATS[ci]);
+        f = fopen(cached[ci], "wb");
+    }
+    if (!f) fprintf(stderr, "datamods: the mods' %s could not be written (%s): their files in it are not read\n", CATS[ci], cached[ci]);
     if (f) {
         unsigned char h[2] = { (unsigned char)ne, (unsigned char)(ne >> 8) }; fwrite(h, 1, 2, f);
         long off = 2 + 24L * ne;
@@ -325,6 +337,18 @@ static const char *merged_catalog(const char *base_path, const char *catname)
     for (int k = 0; k < ne; k++) if (e[k].owned) free(e[k].data);
     free(e); free(b);
     return cached_gen[ci] == generation ? cached[ci] : 0;
+}
+
+/* the mods' card files (MSGFILES) can be read by the game: none in any mod, or the merged catalogue made. A new
+   encounter's card read from the game's own MSGFILES ends the game (exit 99), so encounters ask this first */
+int datamods_cards_ok(void)
+{
+    if (!datamods_active()) return 1;
+    int any = 0;
+    for (int i = 0; i < datamods_n && !any; i++) { char p[1200]; if (datamods[i].on && find_ci(datamods[i].path, "MSGFILES", p, sizeof p) && is_dir(p)) any = 1; }
+    if (!any) return 1;
+    char gp[1300]; resolve_ci(game_dir, "MSGFILES", gp, sizeof gp);
+    return merged_catalog(gp, "MSGFILES") != 0;
 }
 
 /* ---------------------------------------------------------------- the game's reads */

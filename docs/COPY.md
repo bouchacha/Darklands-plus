@@ -3082,8 +3082,8 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `mods/cutcards.c:103` |          practice chosen, Healing, 1, 40, 0; practice party, Healing, 1, 10, 0; hours 24; disable 1  |
 | `mods/cutcards.c:132` | ...\x1dvisit the Heilig-Geist-Spital, where injuries and the ill are tended. |
 | `mods/cutcards.c:165` | ask about affairs elsewhere in the Empire |
-| `mods/datamods.c:380` | # right edge). Bytes the game uses for layout are written \\xx (hex): \\14 new paragraph, \\15 an option, # \\1d after the option's "...", \\16 an option opening the saints, \\10 the potions, \\06 a battle, # \\01 ... \\13 a part shown or hidden by the game. { is o-umlaut, \| u-umlaut, \\1f a-umlaut. # Put the edited file into mods/<your mod>/MSGFILES/ (keep the name); lines starting with # are ignored.  |
-| `mods/datamods.c:417` | Describe your mod here (these lines show in F12 > Mods).  Put files into this folder laid out like the game folder; while the mod is on, the game reads them instead of its own: DARKLAND.LST, DARKLAND.ENM, PICS/NAME.PIC, a folder MSGFILES/ with single card files (.MSG, or .TXT as written by "Export the card texts"), art/ and sounds/ as in the game folder, music/ with recordings named by the piece's number (10.ogg, "11 market.ogg"; see F12 > Settings > Sound).  |
+| `mods/datamods.c:404` | # right edge). Bytes the game uses for layout are written \\xx (hex): \\14 new paragraph, \\15 an option, # \\1d after the option's "...", \\16 an option opening the saints, \\10 the potions, \\06 a battle, # \\01 ... \\13 a part shown or hidden by the game. { is o-umlaut, \| u-umlaut, \\1f a-umlaut. # Put the edited file into mods/<your mod>/MSGFILES/ (keep the name); lines starting with # are ignored.  |
+| `mods/datamods.c:441` | Describe your mod here (these lines show in F12 > Mods).  Put files into this folder laid out like the game folder; while the mod is on, the game reads them instead of its own: DARKLAND.LST, DARKLAND.ENM, PICS/NAME.PIC, a folder MSGFILES/ with single card files (.MSG, or .TXT as written by "Export the card texts"), art/ and sounds/ as in the game folder, music/ with recordings named by the piece's number (10.ogg, "11 market.ogg"; see F12 > Settings > Sound).  |
 | `mods/encounters.c:156` |  failed, then  |
 | `mods/encounters.c:156` |  failed, and of the two lines left  |
 | `mods/encounters.c:255` | he will tell every market in Kuttenberg |
@@ -3152,7 +3152,7 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `mods/encounters.c:1518` | [%s] block %d: the game holds 25 blocks (0 to 24) |
 | `mods/encounters.c:1565` | (Darklands+ %s) |
 | `mods/encounters.c:1591` | New encounters: %d file%s with errors left out (see darklands_port.log). |
-| `mods/encounters.c:2090` | on the screen |
+| `mods/encounters.c:2092` | on the screen |
 | `mods/fixgroups.c:10` | Crashes, freezes, items or progress lost, saved games spoiled, quests that can never be finished. Nobody wants these. |
 | `mods/fixgroups.c:11` | Plain mistakes |
 | `mods/fixgroups.c:11` | Something the game sets out to do and gets wrong: the wrong member, the wrong town, a check on the wrong option, a number lost on the way. |

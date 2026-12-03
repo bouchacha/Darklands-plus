@@ -24,6 +24,7 @@ int datamods_dirs(const char *sub, char out[][1200], int max);
 const char *datamods_redirect(const char *rel, const char *game_path);
 int datamods_export_cards(char *where, size_t wn);
 int datamods_new(const char *name, char *where, size_t wn);
+int datamods_cards_ok(void);                   /* the mods' card files reach the game (none, or MSGFILES merged) */
 #ifdef __cplusplus
 }
 #endif

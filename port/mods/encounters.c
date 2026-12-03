@@ -1863,6 +1863,8 @@ static int table_size(int t)
 int encounters_offered(void)
 {
     if (config_get_int("original", 0) || !config_get_int("encounters.new", 1)) return 0;
+    {   int datamods_cards_ok(void); static int said;            /* (their cards out of the game's reach: none offered, not a stop at the first) */
+        if (!datamods_cards_ok()) { if (!said) { said = 1; fprintf(stderr, "encounters: the mods' cards cannot be read: no new encounters\n"); } return 0; } }
     reload();
     for (int i = 0; i < nenc; i++) if (encs[i].ok && !encs[i].builtin) return 1;
     return 0;

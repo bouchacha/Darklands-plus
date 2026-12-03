@@ -1,5 +1,11 @@
 # Darklands+ changelog
 
+## Next (not yet released)
+
+**Fixed**
+
+- **New encounters no longer stop the game** when Darklands+ is installed in a folder of its own rather than in the game's folder. The new encounters' texts were then never put where the game reads them, so the first one to come up ended the game with an error (GitHub issue 48). If those texts can't be written anywhere, the new encounters are left out, with a line in the log, instead of stopping the game.
+
 ## 1.6
 
 What changed since 1.5.
