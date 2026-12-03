@@ -70,9 +70,15 @@ jobs:
           path: DarklandsPlus-*.zip
 
       - name: Attach to the release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-')
         uses: softprops/action-gh-release@v2
         with:
           files: DarklandsPlus-*.zip
           body_path: docs/release_notes.md        # the release's text (edit it on GitHub afterwards if you like)
-          prerelease: ${{ contains(github.ref_name, '-') }}   # a beta (a tag like v1.6.1-beta1): marked Pre-release, so Latest stays the main release
+
+      - name: Attach to the beta                  # a tag with a hyphen (v1.6.1-beta1): Pre-release, its text left as written
+        if: startsWith(github.ref, 'refs/tags/') && contains(github.ref_name, '-')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: DarklandsPlus-*.zip
+          prerelease: true
