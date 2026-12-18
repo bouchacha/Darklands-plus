@@ -1215,3 +1215,8 @@ covered and found, and what it could not check.
   Now the mods folder is made first, dlp_data_dir/.cache is the second place, a failure is logged; and
   encounters_offered asks datamods_cards_ok() (no mod has MSGFILES, or the merge exists), so a catalogue that cannot be
   made leaves the new encounters out instead of stopping the game at the first.
+- 2026-12-18, a Steam post (TheBlade1: "the game checks whether the entire party is mounted, but never uses it to
+  reduce travel time"): checked. overland_open (src/wip/s030/overland.c:268) stores party_get(5) in DS:e3f2, and the
+  only reference to e3f2 in DARKLAND.EXE is that store (a byte search for the operand: one hit, a3 f2 e3); the minutes
+  per step (s030 1462:2ac8) go by terrain alone. The cards' party_get(5) tests (s053, s059, s083, s085, s114) are chases,
+  flights and the like. So rosterview.cpp's "riding: faster travel" was wrong; it now names only the cards.

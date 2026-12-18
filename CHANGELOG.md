@@ -4,6 +4,7 @@
 
 **Fixed**
 
+- **Riding's description at character creation no longer promises faster travel.** Horses never made the party travel faster: the game notes whether everyone is mounted and never uses it. Riding counts in chases, flights and other tests on horseback in the cards.
 - **New encounters no longer stop the game** when Darklands+ is installed in a folder of its own rather than in the game's folder. The new encounters' texts were then never put where the game reads them, so the first one to come up ended the game with an error (GitHub issue 48). If those texts can't be written anywhere, the new encounters are left out, with a line in the log, instead of stopping the game.
 
 ## 1.6

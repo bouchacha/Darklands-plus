@@ -2156,7 +2156,7 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `ui/rosterview.cpp:114` | locks, traps and devices |
 | `ui/rosterview.cpp:115` | sneaking, hiding, getting in unseen |
 | `ui/rosterview.cpp:115` | the towns' underside: thieves, rumors, the streets at night |
-| `ui/rosterview.cpp:116` | riding: faster travel, outriding pursuers on the cards |
+| `ui/rosterview.cpp:116` | riding: outriding pursuers and other tests on horseback in the cards |
 | `ui/rosterview.cpp:116` | the wilds: finding the way, hunting, tracking, keeping out of danger |
 | `ui/rosterview.cpp:118` | The party's best skills |
 | `ui/rosterview.cpp:119` | Each skill's best level in the party. Point at one to see what it is for. |
