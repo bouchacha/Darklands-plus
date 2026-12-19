@@ -100,6 +100,7 @@ static const struct { const char *key, *why; } WHY[] = {
     /* travel */
     { "travel.auto", "Steering across the overland view step by step took many key presses, none of them a real choice." },
     { "travel.fast", "A matter of taste." },
+    { "rules.horses_speed", "Horses did nothing on the road: the game works out whether everyone is mounted and never uses it." },
     { "travel.camp_at_8", "From 20:00 a day in camp lasts 9 hours, from 21:00 it lasts 32: making camp on time meant watching the clock all the way. A player asked for it." },
     { "map.names", "The original overland view names nothing." },
     { "map.quest_marks", "Where a quest leads was in the player's notes only." },

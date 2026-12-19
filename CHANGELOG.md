@@ -2,6 +2,10 @@
 
 ## Next (not yet released)
 
+**Added**
+
+- **Horses speed travel:** with everyone on a horse or mule, the party covers roads and open ground a third faster; woods, forests, marsh, hills and mountains take as long as on foot. Go to and auto-travel plan with the same speeds. On by default, off in Full Original; F12 > Settings > Travel.
+
 **Fixed**
 
 - **Riding's description at character creation no longer promises faster travel.** Horses never made the party travel faster: the game notes whether everyone is mounted and never uses it. Riding counts in chases, flights and other tests on horseback in the cards.

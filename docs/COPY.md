@@ -189,125 +189,127 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `mods/options.c:201` | the party follows the roads to a place you pick: double-click it (or Travel there) on the world map (M), or Ctrl+click it in the overland view. Any key or click stops it. |
 | `mods/options.c:202` | Auto-travel speed |
 | `mods/options.c:202` | walking pace\|4x\|instant |
-| `mods/options.c:203` | Stop to camp at 20:00 |
-| `mods/options.c:203` | a party on the move stops and makes camp when the clock strikes 20:00, the last hour from which a day in camp (or at an inn) is only the night, until 5:00: 9 hours, where from 21:00 it lasts until 5:00 the day after, 32 hours. When someone needs rest (short of Strength, or of more Divine Favor than a night brings back: Endurance comes back on the road by itself to 2 short of full), or every night (to brew on the road). The campfire under the clock in the overland view switches it too. |
-| `mods/options.c:203` | off\|when someone needs rest\|every night |
-| `mods/options.c:204` | Names and quest markers in the overland view |
-| `mods/options.c:204` | the towns and places named in the overland view, each quest's icon above its place, and a sign beside a town that bars the party or where the watch is after it. |
-| `mods/options.c:205` | Place names in the overland view |
-| `mods/options.c:205` | the towns and places named in the overland view. |
-| `mods/options.c:206` | Quest markers in the overland view |
-| `mods/options.c:206` | each quest's icon above its place in the overland view, and a sign beside a town that bars the party or where the watch is after it. |
-| `mods/options.c:207` | What unvisited places offer |
-| `mods/options.c:207` | the saints a library teaches, the formulae an alchemist sells, a shop's goods and a town's quest givers, also in towns and monasteries the party has not visited: on the world map, on the character sheet and beside an ingredient that runs short. When off: only what the party has seen. (How good each town's smiths and shops are is shown either way.) |
-| `mods/options.c:208` | Encounters on the road |
-| `mods/options.c:208` | how often travel brings an encounter. |
-| `mods/options.c:208` | a quarter\|half\|as the original\|double |
-| `mods/options.c:209` | Night encounters in the streets |
-| `mods/options.c:209` | how often thieves and the watch turn up in town at night (in the original, cutthroats about 8 times in 10 in the side streets for a party with little Stealth and Streetwise, and the watch now and then on the main street). |
+| `mods/options.c:203` | Horses speed travel |
+| `mods/options.c:203` | with everyone mounted (a horse or mule each), a step on roads and open ground takes a third less time; woods, forests, marsh, hills and mountains take as long as on foot. In the original the game notes whether everyone is mounted and never uses it, so horses never sped the party. |
+| `mods/options.c:204` | Stop to camp at 20:00 |
+| `mods/options.c:204` | a party on the move stops and makes camp when the clock strikes 20:00, the last hour from which a day in camp (or at an inn) is only the night, until 5:00: 9 hours, where from 21:00 it lasts until 5:00 the day after, 32 hours. When someone needs rest (short of Strength, or of more Divine Favor than a night brings back: Endurance comes back on the road by itself to 2 short of full), or every night (to brew on the road). The campfire under the clock in the overland view switches it too. |
+| `mods/options.c:204` | off\|when someone needs rest\|every night |
+| `mods/options.c:205` | Names and quest markers in the overland view |
+| `mods/options.c:205` | the towns and places named in the overland view, each quest's icon above its place, and a sign beside a town that bars the party or where the watch is after it. |
+| `mods/options.c:206` | Place names in the overland view |
+| `mods/options.c:206` | the towns and places named in the overland view. |
+| `mods/options.c:207` | Quest markers in the overland view |
+| `mods/options.c:207` | each quest's icon above its place in the overland view, and a sign beside a town that bars the party or where the watch is after it. |
+| `mods/options.c:208` | What unvisited places offer |
+| `mods/options.c:208` | the saints a library teaches, the formulae an alchemist sells, a shop's goods and a town's quest givers, also in towns and monasteries the party has not visited: on the world map, on the character sheet and beside an ingredient that runs short. When off: only what the party has seen. (How good each town's smiths and shops are is shown either way.) |
+| `mods/options.c:209` | Encounters on the road |
+| `mods/options.c:209` | how often travel brings an encounter. |
 | `mods/options.c:209` | a quarter\|half\|as the original\|double |
-| `mods/options.c:214` | the typeface of the cards and the new screens (the game's own lettering drawn crisp, or one of several period hands). |
-| `mods/options.c:215` | The same typeface for the margins |
-| `mods/options.c:215` | the side panels, tooltips and the place names on the world map and in the overland view in the chosen typeface too. |
-| `mods/options.c:216` | Spell out abbreviations |
-| `mods/options.c:216` | the character sheet's abbreviations written out (wPol: Polearm Wpns). |
-| `mods/options.c:217` | Money as coins |
-| `mods/options.c:217` | florins, groschen and pfennigs as small coins (1 12 4) instead of 1fl 12gr 4pf. |
-| `mods/options.c:218` | Letter edges |
-| `mods/options.c:218` | plain, a shadow or an outline around the letters drawn over pictures (0 plain, 1 shadow, 2 outline). |
-| `mods/options.c:219` | Darken faint text |
-| `mods/options.c:219` | faint text darkened (or lightened) against its background so it stays readable. |
-| `mods/options.c:220` | the size of the text in the margins, the tooltips and the place names (world map and overland view), in percent. |
-| `mods/options.c:221` | Icons beside the skills |
-| `mods/options.c:221` | small icons beside the skills and attributes. |
-| `mods/options.c:222` | Skill icons' look |
-| `mods/options.c:222` | heraldic charges on shields (2) or in color (0), wherever a skill or attribute is shown. |
-| `mods/options.c:223` | A potion's grade |
-| `mods/options.c:223` | how a potion's grade shows on its flask (5 Roman numerals I to III on a badge, 4 chevrons on a badge, 3 chevrons, 1 dots on a strip, 0 small dots). |
-| `mods/options.c:224` | The Philosopher's Stone |
-| `mods/options.c:224` | how the stone is pictured (2 the squared circle, 1 a rough stone, 0 an egg). |
-| `mods/options.c:225` | the clock shown while hours pass (styles by number). |
-| `mods/options.c:226` | the plaited band and the gilt corners around the windows. |
-| `mods/options.c:227` | the band around the windows (styles by number). |
-| `mods/options.c:228` | Button style |
-| `mods/options.c:228` | the look of the buttons (styles by number). |
-| `mods/options.c:229` | Replacement art: show file names |
-| `mods/options.c:229` | the file each picture would be replaced from, for those making replacement art. |
-| `mods/options.c:230` | Soft scaling |
-| `mods/options.c:230` | the game's picture blurred a little, as an old monitor would, rather than in sharp pixels (Soft in F12 > Settings > Screen). |
-| `mods/options.c:231` | Rounded edges |
-| `mods/options.c:231` | the stair-steps of diagonal edges rounded off (Rounded edges in F12 > Settings > Screen): 0 as drawn, 1 and 2 rounded. |
-| `mods/options.c:232` | System pointer |
-| `mods/options.c:232` | the system's mouse pointer over the game too. |
-| `mods/options.c:233` | Smooth pointer |
-| `mods/options.c:233` | the game's mouse pointer moves as smoothly as the system's. |
-| `mods/options.c:234` | Size of the menus |
-| `mods/options.c:234` | the size of Darklands+'s menus in percent (0: the system's scale), after a restart. |
-| `mods/options.c:235` | Pause in the background |
-| `mods/options.c:235` | the game pauses while its window is in the background. |
-| `mods/options.c:236` | Intro at start-up |
-| `mods/options.c:236` | the intro: 0 nothing, 1 the last scene, 2 the whole (-1: the whole the first time). |
-| `mods/options.c:237` | Drawing cache |
-| `mods/options.c:237` | the ornate frames drawn once and kept, not drawn again each time: 1 (the default: the plaited bands made into pictures by the processor, the rest kept as triangles), 0 off, 3 everything kept as triangles, 2 kept as pictures drawn by the graphics card. |
-| `mods/options.c:238` | Encounters from mods |
-| `mods/options.c:238` | the new encounters that mods add (F12 > Mods) come up on the road. |
-| `mods/options.c:239` | A seal on encounters from mods |
-| `mods/options.c:239` | a small red seal in the corner of a card that comes from a mod, not the original game. |
-| `mods/options.c:240` | How often encounters from mods come up |
-| `mods/options.c:240` | in percent: at 100, each is as likely as any one of the original encounters for that terrain. |
-| `mods/options.c:241` | Button prompts |
-| `mods/options.c:241` | the controller's buttons on screen: 0 the device in use, 1 keys and mouse, 2 Xbox, 3 PlayStation, 4 Nintendo. |
-| `mods/options.c:242` | the next new game keeps one save, saved over by the game itself as it goes (every card, each arrival, before each battle, on quitting); no loading back while it runs; when the party's journey ends, its save is deleted. |
-| `mods/options.c:243` | Back up saves |
-| `mods/options.c:243` | a copy of each save before it is overwritten. |
-| `mods/options.c:244` | Autosaves kept |
-| `mods/options.c:244` | how many autosaves are kept. |
-| `mods/options.c:245` | Quick saves kept |
-| `mods/options.c:245` | how many quick saves are kept. |
-| `mods/options.c:246` | Music volume |
-| `mods/options.c:247` | Effects volume |
-| `mods/options.c:248` | Music in the menus |
-| `mods/options.c:248` | the music keeps playing while Darklands+'s menus are open. |
-| `mods/options.c:249` | MT-32 display |
-| `mods/options.c:249` | the MT-32's little display shown at the top right when the game puts a message on it. |
-| `mods/options.c:250` | Quests sorted by |
-| `mods/options.c:250` | the margin's quests: 0 by deadline, 1 nearest first, 2 as taken. |
-| `mods/options.c:252` | Replacement art |
-| `mods/options.c:253` | Battle sounds from a sound pack |
-| `mods/options.c:254` | Side margins |
-| `mods/options.c:255` | Names in full |
-| `mods/options.c:256` | Where armor is worn |
-| `mods/options.c:257` | Quick saves and autosaves |
-| `mods/options.c:258` | Autosave on arriving |
-| `mods/options.c:259` | Autosave before a battle |
-| `mods/options.c:260` | Back to the start screen when the journey ends |
-| `mods/options.c:262` | "Fehde!" ambush |
-| `mods/options.c:262` | a road ambush by soldiers of a private feud, written as a variant of the mercenaries' ambush and never used: half the time that ambush comes up, the Fehde comes instead, with its own texts but the same odds and battle (Soldiers led by a Knight). |
-| `mods/options.c:263` | Town hospice |
-| `mods/options.c:263` | a town's hospice by day, written but never made playable: give alms, work a day beside the nuns (Healing), have the party's wounds tended for a fee, or beg to be tended for nothing. The church district leads there, and Go to (G) lists it. |
-| `mods/options.c:264` | Rumor of the manor |
-| `mods/options.c:264` | a rumor written for the town news and never used: asking about affairs elsewhere in the Empire, the party may hear of a powerful noblewoman whose well-guarded manor lies in such a direction from the town, until it has been there. |
-| `mods/options.c:265` | Cities at war |
-| `mods/options.c:265` | coded and never switched on. In each quarter of the year, one city in twelve prepares for war for two to four weeks, and half of those then stand a siege of one to three weeks: prices rise, the news tells of it, Soldiers' Road and its market open, the docks are guarded or barricaded, and the gate turns travelers away (talk, bluff, sneak, a farmer's hay cart, or the walls, where patrols take you for spies). A save made during a war carries the war on if loaded in the original game. |
-| `mods/options.c:266` | City politics |
-| `mods/options.c:266` | the campaign written and never switched on. Now and then a city has a season of unrest: rumors in the news and the guild quarters lead to the rebels' leader or the government's man, the party takes a side, posts handbills, sways the guilds, and a war council sets the day of a march on the town hall or of the arrests. |
-| `mods/options.c:267` | Black Cloud in battle |
-| `mods/options.c:267` | the party can throw Black Cloud in a battle too. The manual left it out ("the screen takes too long" on the machines of 1992), but the battle rules handle its smoke: shots through it hit a fifth as often, and fighting from inside it gives -15 to hit. Enemies and cards already use it. |
-| `mods/options.c:268` | Honor Roll of Glory (hall of fame) |
-| `mods/options.c:268` | the hall of fame left unfinished in the game (its picture and table were in the files, never used): a party enters it when its journey ends, and F12 > Journal > Honor Roll shows it. |
-| `mods/options.c:289` | Takes effect when the next new game starts. |
-| `mods/options.c:294` | Fixes for bugs of the original |
-| `mods/options.c:349` | Full Original |
-| `mods/options.c:349` | Darklands as it played in 1993 (version 483.07), bugs and all: everything Darklands+ adds to the play is off. How it looks (the text, the frames, the screen) and how it sounds (the Roland MT-32 Darklands was written for, when its ROMs are found) stay as set in those sections. |
-| `mods/options.c:350` | Saves load in the original game and back. |
-| `mods/options.c:351` | The original game with its bugs fixed: its own screens, rules and graphics. |
-| `mods/options.c:352` | Saves load in the original game and back. |
-| `mods/options.c:353` | The original rules with the original's bugs fixed, the new screens, on screen what the original keeps behind keys or only in its manual, and less busywork: auto-travel, Go to, easier battle controls, one shared pack, one store room for every inn, endless ammunition. Easier play is offered separately, as built-in mods (F12 > Mods). |
-| `mods/options.c:354` | Saves load in the original game and back, unless a member uses an enemy sprite. |
-| `mods/options.c:449` | Play the original game |
-| `mods/options.c:454` | missing and different |
-| `mods/options.c:524` | # Darklands+ switches  Every switch: its key (its permanent name: never renamed, never reused), what it does, why it exists, the group switch that sets it (if any), its class (what kind of change: fix, show, ease, plus, easy, experiment, taste, tool) and its value in the original game / Darklands+ / for easy play (the column of the former Easy preset). Made by the game itself (`DL_DUMP_SWITCHES=docs/SWITCHES.md`, from `port/mods/options.c` and `port/mods/optwhy.c`); `tools/check_switches.py` fails if a key disappears without being listed as retired.   |
-| `mods/options.c:553` |  ## Retired keys  No longer offered; not to be used for anything else.   |
+| `mods/options.c:210` | Night encounters in the streets |
+| `mods/options.c:210` | how often thieves and the watch turn up in town at night (in the original, cutthroats about 8 times in 10 in the side streets for a party with little Stealth and Streetwise, and the watch now and then on the main street). |
+| `mods/options.c:210` | a quarter\|half\|as the original\|double |
+| `mods/options.c:215` | the typeface of the cards and the new screens (the game's own lettering drawn crisp, or one of several period hands). |
+| `mods/options.c:216` | The same typeface for the margins |
+| `mods/options.c:216` | the side panels, tooltips and the place names on the world map and in the overland view in the chosen typeface too. |
+| `mods/options.c:217` | Spell out abbreviations |
+| `mods/options.c:217` | the character sheet's abbreviations written out (wPol: Polearm Wpns). |
+| `mods/options.c:218` | Money as coins |
+| `mods/options.c:218` | florins, groschen and pfennigs as small coins (1 12 4) instead of 1fl 12gr 4pf. |
+| `mods/options.c:219` | Letter edges |
+| `mods/options.c:219` | plain, a shadow or an outline around the letters drawn over pictures (0 plain, 1 shadow, 2 outline). |
+| `mods/options.c:220` | Darken faint text |
+| `mods/options.c:220` | faint text darkened (or lightened) against its background so it stays readable. |
+| `mods/options.c:221` | the size of the text in the margins, the tooltips and the place names (world map and overland view), in percent. |
+| `mods/options.c:222` | Icons beside the skills |
+| `mods/options.c:222` | small icons beside the skills and attributes. |
+| `mods/options.c:223` | Skill icons' look |
+| `mods/options.c:223` | heraldic charges on shields (2) or in color (0), wherever a skill or attribute is shown. |
+| `mods/options.c:224` | A potion's grade |
+| `mods/options.c:224` | how a potion's grade shows on its flask (5 Roman numerals I to III on a badge, 4 chevrons on a badge, 3 chevrons, 1 dots on a strip, 0 small dots). |
+| `mods/options.c:225` | The Philosopher's Stone |
+| `mods/options.c:225` | how the stone is pictured (2 the squared circle, 1 a rough stone, 0 an egg). |
+| `mods/options.c:226` | the clock shown while hours pass (styles by number). |
+| `mods/options.c:227` | the plaited band and the gilt corners around the windows. |
+| `mods/options.c:228` | the band around the windows (styles by number). |
+| `mods/options.c:229` | Button style |
+| `mods/options.c:229` | the look of the buttons (styles by number). |
+| `mods/options.c:230` | Replacement art: show file names |
+| `mods/options.c:230` | the file each picture would be replaced from, for those making replacement art. |
+| `mods/options.c:231` | Soft scaling |
+| `mods/options.c:231` | the game's picture blurred a little, as an old monitor would, rather than in sharp pixels (Soft in F12 > Settings > Screen). |
+| `mods/options.c:232` | Rounded edges |
+| `mods/options.c:232` | the stair-steps of diagonal edges rounded off (Rounded edges in F12 > Settings > Screen): 0 as drawn, 1 and 2 rounded. |
+| `mods/options.c:233` | System pointer |
+| `mods/options.c:233` | the system's mouse pointer over the game too. |
+| `mods/options.c:234` | Smooth pointer |
+| `mods/options.c:234` | the game's mouse pointer moves as smoothly as the system's. |
+| `mods/options.c:235` | Size of the menus |
+| `mods/options.c:235` | the size of Darklands+'s menus in percent (0: the system's scale), after a restart. |
+| `mods/options.c:236` | Pause in the background |
+| `mods/options.c:236` | the game pauses while its window is in the background. |
+| `mods/options.c:237` | Intro at start-up |
+| `mods/options.c:237` | the intro: 0 nothing, 1 the last scene, 2 the whole (-1: the whole the first time). |
+| `mods/options.c:238` | Drawing cache |
+| `mods/options.c:238` | the ornate frames drawn once and kept, not drawn again each time: 1 (the default: the plaited bands made into pictures by the processor, the rest kept as triangles), 0 off, 3 everything kept as triangles, 2 kept as pictures drawn by the graphics card. |
+| `mods/options.c:239` | Encounters from mods |
+| `mods/options.c:239` | the new encounters that mods add (F12 > Mods) come up on the road. |
+| `mods/options.c:240` | A seal on encounters from mods |
+| `mods/options.c:240` | a small red seal in the corner of a card that comes from a mod, not the original game. |
+| `mods/options.c:241` | How often encounters from mods come up |
+| `mods/options.c:241` | in percent: at 100, each is as likely as any one of the original encounters for that terrain. |
+| `mods/options.c:242` | Button prompts |
+| `mods/options.c:242` | the controller's buttons on screen: 0 the device in use, 1 keys and mouse, 2 Xbox, 3 PlayStation, 4 Nintendo. |
+| `mods/options.c:243` | the next new game keeps one save, saved over by the game itself as it goes (every card, each arrival, before each battle, on quitting); no loading back while it runs; when the party's journey ends, its save is deleted. |
+| `mods/options.c:244` | Back up saves |
+| `mods/options.c:244` | a copy of each save before it is overwritten. |
+| `mods/options.c:245` | Autosaves kept |
+| `mods/options.c:245` | how many autosaves are kept. |
+| `mods/options.c:246` | Quick saves kept |
+| `mods/options.c:246` | how many quick saves are kept. |
+| `mods/options.c:247` | Music volume |
+| `mods/options.c:248` | Effects volume |
+| `mods/options.c:249` | Music in the menus |
+| `mods/options.c:249` | the music keeps playing while Darklands+'s menus are open. |
+| `mods/options.c:250` | MT-32 display |
+| `mods/options.c:250` | the MT-32's little display shown at the top right when the game puts a message on it. |
+| `mods/options.c:251` | Quests sorted by |
+| `mods/options.c:251` | the margin's quests: 0 by deadline, 1 nearest first, 2 as taken. |
+| `mods/options.c:253` | Replacement art |
+| `mods/options.c:254` | Battle sounds from a sound pack |
+| `mods/options.c:255` | Side margins |
+| `mods/options.c:256` | Names in full |
+| `mods/options.c:257` | Where armor is worn |
+| `mods/options.c:258` | Quick saves and autosaves |
+| `mods/options.c:259` | Autosave on arriving |
+| `mods/options.c:260` | Autosave before a battle |
+| `mods/options.c:261` | Back to the start screen when the journey ends |
+| `mods/options.c:263` | "Fehde!" ambush |
+| `mods/options.c:263` | a road ambush by soldiers of a private feud, written as a variant of the mercenaries' ambush and never used: half the time that ambush comes up, the Fehde comes instead, with its own texts but the same odds and battle (Soldiers led by a Knight). |
+| `mods/options.c:264` | Town hospice |
+| `mods/options.c:264` | a town's hospice by day, written but never made playable: give alms, work a day beside the nuns (Healing), have the party's wounds tended for a fee, or beg to be tended for nothing. The church district leads there, and Go to (G) lists it. |
+| `mods/options.c:265` | Rumor of the manor |
+| `mods/options.c:265` | a rumor written for the town news and never used: asking about affairs elsewhere in the Empire, the party may hear of a powerful noblewoman whose well-guarded manor lies in such a direction from the town, until it has been there. |
+| `mods/options.c:266` | Cities at war |
+| `mods/options.c:266` | coded and never switched on. In each quarter of the year, one city in twelve prepares for war for two to four weeks, and half of those then stand a siege of one to three weeks: prices rise, the news tells of it, Soldiers' Road and its market open, the docks are guarded or barricaded, and the gate turns travelers away (talk, bluff, sneak, a farmer's hay cart, or the walls, where patrols take you for spies). A save made during a war carries the war on if loaded in the original game. |
+| `mods/options.c:267` | City politics |
+| `mods/options.c:267` | the campaign written and never switched on. Now and then a city has a season of unrest: rumors in the news and the guild quarters lead to the rebels' leader or the government's man, the party takes a side, posts handbills, sways the guilds, and a war council sets the day of a march on the town hall or of the arrests. |
+| `mods/options.c:268` | Black Cloud in battle |
+| `mods/options.c:268` | the party can throw Black Cloud in a battle too. The manual left it out ("the screen takes too long" on the machines of 1992), but the battle rules handle its smoke: shots through it hit a fifth as often, and fighting from inside it gives -15 to hit. Enemies and cards already use it. |
+| `mods/options.c:269` | Honor Roll of Glory (hall of fame) |
+| `mods/options.c:269` | the hall of fame left unfinished in the game (its picture and table were in the files, never used): a party enters it when its journey ends, and F12 > Journal > Honor Roll shows it. |
+| `mods/options.c:290` | Takes effect when the next new game starts. |
+| `mods/options.c:295` | Fixes for bugs of the original |
+| `mods/options.c:350` | Full Original |
+| `mods/options.c:350` | Darklands as it played in 1993 (version 483.07), bugs and all: everything Darklands+ adds to the play is off. How it looks (the text, the frames, the screen) and how it sounds (the Roland MT-32 Darklands was written for, when its ROMs are found) stay as set in those sections. |
+| `mods/options.c:351` | Saves load in the original game and back. |
+| `mods/options.c:352` | The original game with its bugs fixed: its own screens, rules and graphics. |
+| `mods/options.c:353` | Saves load in the original game and back. |
+| `mods/options.c:354` | The original rules with the original's bugs fixed, the new screens, on screen what the original keeps behind keys or only in its manual, and less busywork: auto-travel, Go to, easier battle controls, one shared pack, one store room for every inn, endless ammunition. Easier play is offered separately, as built-in mods (F12 > Mods). |
+| `mods/options.c:355` | Saves load in the original game and back, unless a member uses an enemy sprite. |
+| `mods/options.c:450` | Play the original game |
+| `mods/options.c:455` | missing and different |
+| `mods/options.c:525` | # Darklands+ switches  Every switch: its key (its permanent name: never renamed, never reused), what it does, why it exists, the group switch that sets it (if any), its class (what kind of change: fix, show, ease, plus, easy, experiment, taste, tool) and its value in the original game / Darklands+ / for easy play (the column of the former Easy preset). Made by the game itself (`DL_DUMP_SWITCHES=docs/SWITCHES.md`, from `port/mods/options.c` and `port/mods/optwhy.c`); `tools/check_switches.py` fails if a key disappears without being listed as retired.   |
+| `mods/options.c:554` |  ## Retired keys  No longer offered; not to be used for anything else.   |
 
 ## Settings: why each switch (mods/optwhy.c)
 
@@ -400,33 +402,34 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `mods/optwhy.c:99` | (part of Easier battle controls) Battles already won take long to finish. |
 | `mods/optwhy.c:101` | Steering across the overland view step by step took many key presses, none of them a real choice. |
 | `mods/optwhy.c:102` | A matter of taste. |
-| `mods/optwhy.c:103` | From 20:00 a day in camp lasts 9 hours, from 21:00 it lasts 32: making camp on time meant watching the clock all the way. A player asked for it. |
-| `mods/optwhy.c:104` | The original overland view names nothing. |
-| `mods/optwhy.c:105` | Where a quest leads was in the player's notes only. |
-| `mods/optwhy.c:106` | Easier: knowledge the party could not have. |
-| `mods/optwhy.c:107` | The original has no map of the whole land. |
-| `mods/optwhy.c:108` | Easier: fewer interruptions. |
-| `mods/optwhy.c:109` | Easier: the original's night streets are near-certain ambushes. |
-| `mods/optwhy.c:111` | The original's small lettering is hard to read on a large screen. |
-| `mods/optwhy.c:112` | Replacement pictures, for those who make them. |
-| `mods/optwhy.c:113` | A matter of taste. |
-| `mods/optwhy.c:114` | Wide screens have room the original left black. |
-| `mods/optwhy.c:115` | The original cut names short to fit its screens. |
-| `mods/optwhy.c:116` | V:/L: prefixes are cryptic. |
-| `mods/optwhy.c:117` | Saving took several menus. |
-| `mods/optwhy.c:118` | Players asked for a game where every choice stands. |
-| `mods/optwhy.c:119` | A crash or a bad fight cost hours. |
-| `mods/optwhy.c:120` | A lost battle cost what came before it. |
-| `mods/optwhy.c:121` | The original quits to DOS at the end. |
-| `mods/optwhy.c:123` | Written by MicroProse and never used. |
-| `mods/optwhy.c:124` | Written by MicroProse and never made playable. |
-| `mods/optwhy.c:125` | Written by MicroProse and never shown. |
-| `mods/optwhy.c:126` | Coded by MicroProse and never switched on. |
-| `mods/optwhy.c:127` | Written by MicroProse and never switched on. |
-| `mods/optwhy.c:128` | Left out in 1992 for the machines' speed; the rules handle it. |
-| `mods/optwhy.c:129` | Left unfinished in the game's files. |
-| `mods/optwhy.c:160` | Puts right a bug of the original (the description says which). |
-| `mods/optwhy.c:161` | A matter of taste, or of the computer it runs on; no preset touches it. |
+| `mods/optwhy.c:103` | Horses did nothing on the road: the game works out whether everyone is mounted and never uses it. |
+| `mods/optwhy.c:104` | From 20:00 a day in camp lasts 9 hours, from 21:00 it lasts 32: making camp on time meant watching the clock all the way. A player asked for it. |
+| `mods/optwhy.c:105` | The original overland view names nothing. |
+| `mods/optwhy.c:106` | Where a quest leads was in the player's notes only. |
+| `mods/optwhy.c:107` | Easier: knowledge the party could not have. |
+| `mods/optwhy.c:108` | The original has no map of the whole land. |
+| `mods/optwhy.c:109` | Easier: fewer interruptions. |
+| `mods/optwhy.c:110` | Easier: the original's night streets are near-certain ambushes. |
+| `mods/optwhy.c:112` | The original's small lettering is hard to read on a large screen. |
+| `mods/optwhy.c:113` | Replacement pictures, for those who make them. |
+| `mods/optwhy.c:114` | A matter of taste. |
+| `mods/optwhy.c:115` | Wide screens have room the original left black. |
+| `mods/optwhy.c:116` | The original cut names short to fit its screens. |
+| `mods/optwhy.c:117` | V:/L: prefixes are cryptic. |
+| `mods/optwhy.c:118` | Saving took several menus. |
+| `mods/optwhy.c:119` | Players asked for a game where every choice stands. |
+| `mods/optwhy.c:120` | A crash or a bad fight cost hours. |
+| `mods/optwhy.c:121` | A lost battle cost what came before it. |
+| `mods/optwhy.c:122` | The original quits to DOS at the end. |
+| `mods/optwhy.c:124` | Written by MicroProse and never used. |
+| `mods/optwhy.c:125` | Written by MicroProse and never made playable. |
+| `mods/optwhy.c:126` | Written by MicroProse and never shown. |
+| `mods/optwhy.c:127` | Coded by MicroProse and never switched on. |
+| `mods/optwhy.c:128` | Written by MicroProse and never switched on. |
+| `mods/optwhy.c:129` | Left out in 1992 for the machines' speed; the rules handle it. |
+| `mods/optwhy.c:130` | Left unfinished in the game's files. |
+| `mods/optwhy.c:161` | Puts right a bug of the original (the description says which). |
+| `mods/optwhy.c:162` | A matter of taste, or of the computer it runs on; no preset touches it. |
 
 ## Fixes (mods/fixes.c)
 
@@ -3790,18 +3793,19 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `mods/teachers.c:225` | Here: choose "inquire about special training". |
 | `mods/teachers.c:226` | They may say no (it depends on {Charisma}, reputation here and fame); they always agree if the guild owes the party a favor. |
 | `mods/teachers.c:229` | A bug in the original game: this guild's teacher teaches no skill at all. |
-| `mods/travel.c:292` | No route there from here. |
-| `mods/travel.c:318` | how far is it |
-| `mods/travel.c:446` | member %d: Strength %d of %d |
-| `mods/travel.c:449` | member %d: Divine Favor %d of %d, a night brings back %d |
-| `mods/travel.c:451` | nobody needs rest |
-| `mods/travel.c:468` | 20:00: the party makes camp (the campfire under the clock). A night in camp lasts until 5:00. |
-| `mods/travel.c:469` | The party makes camp before 20:00 (the campfire under the clock): the journey ahead would run past it. |
-| `mods/travel.c:478` | Travel there |
-| `mods/travel.c:508` | a long step ahead |
-| `mods/travel.c:556` | Travel stopped: the party could get no further along this route. |
-| `mods/travel.c:635` | the river acted as a wall |
-| `mods/travel.c:719` | the marked place |
+| `mods/travel.c:58` | Everyone mounted |
+| `mods/travel.c:331` | No route there from here. |
+| `mods/travel.c:357` | how far is it |
+| `mods/travel.c:485` | member %d: Strength %d of %d |
+| `mods/travel.c:488` | member %d: Divine Favor %d of %d, a night brings back %d |
+| `mods/travel.c:490` | nobody needs rest |
+| `mods/travel.c:507` | 20:00: the party makes camp (the campfire under the clock). A night in camp lasts until 5:00. |
+| `mods/travel.c:508` | The party makes camp before 20:00 (the campfire under the clock): the journey ahead would run past it. |
+| `mods/travel.c:517` | Travel there |
+| `mods/travel.c:547` | a long step ahead |
+| `mods/travel.c:595` | Travel stopped: the party could get no further along this route. |
+| `mods/travel.c:674` | the river acted as a wall |
+| `mods/travel.c:759` | the marked place |
 | `mods/war.c:98` | pics\gate4.pic: No such file |
 | `mods/war.c:147` | ...hidden option |
 | `mods/ways.c:110` | left without orders |

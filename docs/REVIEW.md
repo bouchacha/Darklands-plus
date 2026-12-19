@@ -1220,3 +1220,9 @@ covered and found, and what it could not check.
   only reference to e3f2 in DARKLAND.EXE is that store (a byte search for the operand: one hit, a3 f2 e3); the minutes
   per step (s030 1462:2ac8) go by terrain alone. The cards' party_get(5) tests (s053, s059, s083, s085, s114) are chases,
   flights and the like. So rosterview.cpp's "riding: faster travel" was wrong; it now names only the cards.
+- 2026-12-18, rules.horses_speed (his decision, after the Steam post): travel.c horse_step_hook on s030 1462:2ac8 (with
+  sainttexts' and swift_travel's hooks on the same point, each scaling the minutes) and the planner's minutes() through
+  one function, travel_horse_minutes; "everyone mounted" is party_get(5)'s test counted from the items
+  (travel_party_mounted: every member of status 1 with a type-108 item; with the shared pack, as many mounts as members,
+  which horses_even hands out before the game asks), so the world map's planner can ask outside the game's code. Open
+  ground: terrain 0, 8-11, 24 and up (plains, farmland, roads, fords, bridges, sites); 1-7 and 12-23 unchanged.

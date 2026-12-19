@@ -32,6 +32,7 @@
 #include "sainttexts.h"
 #include "fixes.h"
 #include "gamemodel.h"
+#include "nscreen.h"
 #include "lodgeview.h"
 #include "checks.h"
 
@@ -48,7 +49,45 @@ static int camp_resume, camp_seen, camp_tx, camp_ty, camp_loc; static char camp_
 /* minutes per one-pixel step by terrain (s030 1462:2ac8; with a saint's speed, mods/sainttexts.h) */
 static int minutes_base(int t);
 static int spd_any, spd_woods;                     /* the saints' speed (mods/sainttexts.h) the field was made with */
-static int minutes(int t) { return sainttexts_scale(t, minutes_base(t), spd_any, spd_woods); }
+static int spd_horse;                              /* and the horses' (travel_horses_fast) */
+static int minutes(int t) { return travel_horse_minutes(t, sainttexts_scale(t, minutes_base(t), spd_any, spd_woods), spd_horse); }
+
+/* horses (rules.horses_speed, his decision 2026-12-18): the game works out whether everyone is mounted as the
+   map opens (overland_open stores party_get(5) at DS:e3f2) and never reads it again, so horses never sped the
+   party. Now, with everyone mounted, a step on open ground (roads, plains, farmland, fords, bridges, sites) takes
+   a third less time; woods, forests, marsh, hills, mountains and the like as on foot. "Everyone mounted" is the
+   game's own test (party_get(5): every member up and about with a horse or mule; with the shared pack the spares
+   are handed out first, mods/pack.c horses_even), counted here from the items so the planner can ask too. */
+int travel_party_mounted(void)
+{
+    int need = 0, have = 0, each = 1, shared;
+    { int sheetview_shared(void); shared = sheetview_shared(); }
+    for (int m = 0; m < 5; m++) {
+        if (!gm_member_present(m) || gm_member_status(m) != 1) continue;
+        need++;
+        int h = 0;
+        for (int i = 0; i < gm_item_count(m); i++) { GmItem g; if (gm_item(m, i, &g) && g.type == 108) h += g.count > 0 ? g.count : 1; }
+        if (!h) each = 0;
+        have += h;
+    }
+    return need && (shared ? have >= need : each);
+}
+int travel_horses_fast(void) { return config_get_int("rules.horses_speed", 1) && !config_get_int("original", 0) && travel_party_mounted(); }
+static int horse_ground(int t) { return !(t >= 1 && t <= 7) && !(t >= 12 && t <= 23); }   /* (open ground and roads) */
+int travel_horse_minutes(int terrain, int minutes, int mounted)
+{
+    if (!mounted || !horse_ground(terrain)) return minutes;
+    int m = (minutes * 2 + 1) / 3;
+    return m < 1 ? 1 : m;
+}
+static void horse_step_hook(void)                 /* s030 1462:2ac8 (terrain): the minutes of one step on the map */
+{
+    int t = (s16)rw(SS, (u16)(SP + 4));
+    hook_call_original();
+    if (ns_unwinding) return;
+    int m = travel_horse_minutes(t, (s16)AX, travel_horses_fast());
+    if (m != (s16)AX) { if (getenv("DL_FIX_LOG")) fprintf(stderr, "horses: a step on terrain %d takes %d minutes, not %d\n", t, m, (s16)AX); AX = (u16)m; }
+}
 static int minutes_base(int t)
 {
     switch (t) {
@@ -182,7 +221,7 @@ static void field(int x0, int y0)
 {
     size_t n = (size_t)mw * mh;
     if (!dist) { dist = malloc(n * sizeof *dist); prev = malloc(n * sizeof *prev); }
-    sainttexts_speeds(&spd_any, &spd_woods);
+    sainttexts_speeds(&spd_any, &spd_woods); spd_horse = travel_horses_fast();
     for (size_t k = 0; k < n; k++) { dist[k] = 0x7fffffff; prev[k] = -1; }
     mark_sites();
     int s = y0 * mw + x0;
@@ -238,7 +277,7 @@ int travel_minutes(int x, int y)
     int px, py; travel_party_tile(&px, &py);
     if (px < 0 || py < 0 || px >= mw || py >= mh) return -1;
     int a, w; sainttexts_speeds(&a, &w);
-    if (px != field_x || py != field_y || a != spd_any || w != spd_woods) field(px, py);   /* (a saint's speed began or ended) */
+    if (px != field_x || py != field_y || a != spd_any || w != spd_woods || travel_horses_fast() != spd_horse) field(px, py);   /* (a saint's speed began or ended) */
     if (x < 0 || y < 0 || x >= mw || y >= mh) return -1;
     int d = dist[y * mw + x];
     return d == 0x7fffffff ? -1 : d;
@@ -321,7 +360,7 @@ int travel_minutes_loc_from(int ox, int oy, int loc)
     u32 r = g_location(loc);
     if (!r || !load_map() || ox < 0 || oy < 0 || ox >= mw || oy >= mh) return -1;
     int a, w; sainttexts_speeds(&a, &w);
-    if (ox != field_x || oy != field_y || a != spd_any || w != spd_woods || !dist) field(ox, oy);
+    if (ox != field_x || oy != field_y || a != spd_any || w != spd_woods || travel_horses_fast() != spd_horse || !dist) field(ox, oy);
     if (!enter || !dist) return -1;
     int lx = (s16)rw((u16)(r >> 16), (u16)(r + 4)), ly = (s16)rw((u16)(r >> 16), (u16)(r + 6));
     int best = -1;
@@ -695,6 +734,7 @@ void travel_init(void)
     hook_install(30, 0x1462, 0x2d44, encounter_weight_hook);
     hook_install(39, 0x1462, 0x0000, watch_chance_hook);
     hook_install(29, 0x1367, 0x0066, clamp_hook);
+    hook_install(30, 0x1462, 0x2ac8, horse_step_hook);     /* (rules.horses_speed, read at each step) */
 }
 
 /* Ctrl+click at game pixel (gx, gy) on the travel map */
