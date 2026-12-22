@@ -4,6 +4,18 @@ Darklands+ runs Darklands (MicroProse, 1992) natively on Windows, without DOSBox
 
 **Install:** unpack the zip anywhere and start `darklands.exe`. It finds a GOG or Steam installation by itself or asks for the folder once. The first start takes about two minutes while Darklands+ translates the game program from your `DARKLAND.EXE`; after that it starts at once. Your saved games stay where they always were. `Darklands+ README.txt` in the zip has the details.
 
+**New in 1.6.1** (what changed since 1.6)
+
+**New**
+
+- **Horses speed up travel.** When everyone in the party has a horse or mule, roads and open ground take a third less time. Woods, forests, marsh, hills and mountains take as long as on foot. On by default (off in Full Original); the switch is F12 > Settings > Travel > Horses speed travel. In the original, horses never made the party faster.
+- **Your pace on the travel map.** The left margin shows the ground you are on, how many minutes a step takes there, and why: on foot, mounted, or with a saint's help. Point at it for more.
+
+**Fixed**
+
+- **New encounters no longer stop the game** when Darklands+ is in a folder of its own instead of the game's folder (issue #48).
+- **The Riding skill's description** at character creation promised faster travel, which the skill never gave. It now says what Riding does: chases, escapes and other tests on horseback.
+
 **New in 1.6** (what changed since 1.5)
 
 **New**

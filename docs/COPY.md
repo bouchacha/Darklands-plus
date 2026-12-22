@@ -1657,7 +1657,15 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `ui/margins.cpp:991` | It is night (from 19:00 to 5:00): town gates may be shut, and the streets have the watch and cutthroats. |
 | `ui/margins.cpp:991` | It is day (from 5:00 to 19:00). |
 | `ui/margins.cpp:1018` | %s in bank notes |
-| `ui/margins.cpp:1032` | F11: the keys and clicks of this screen. |
+| `ui/margins.cpp:1029` | Pace on %s: %d min a step |
+| `ui/margins.cpp:1031` | Mounted: a third less time |
+| `ui/margins.cpp:1031` | Mounted: no gain here |
+| `ui/margins.cpp:1032` | , a saint's help:  |
+| `ui/margins.cpp:1038` | The time one step on the map takes here:  |
+| `ui/margins.cpp:1038` |  minutes on foot |
+| `ui/margins.cpp:1040` | . Roads are quickest; marsh, pinewood and mountains slowest. |
+| `ui/margins.cpp:1042` |  A saint's help can make every step quicker. |
+| `ui/margins.cpp:1053` | F11: the keys and clicks of this screen. |
 | `ui/margins_battle.cpp:85` | The battle runs again (the key: Space). Any order being given is given first. |
 | `ui/margins_battle.cpp:86` | This member's order is given; the battle stays paused, to give others theirs (the key: Enter). |
 | `ui/margins_battle.cpp:87` | Every kind of enemy on the field: attributes, weapons, armor (the key: E). |
@@ -3794,18 +3802,19 @@ in its files). One row a text, with where it is. Words in **Terms** below are us
 | `mods/teachers.c:226` | They may say no (it depends on {Charisma}, reputation here and fame); they always agree if the guild owes the party a favor. |
 | `mods/teachers.c:229` | A bug in the original game: this guild's teacher teaches no skill at all. |
 | `mods/travel.c:58` | Everyone mounted |
-| `mods/travel.c:331` | No route there from here. |
-| `mods/travel.c:357` | how far is it |
-| `mods/travel.c:485` | member %d: Strength %d of %d |
-| `mods/travel.c:488` | member %d: Divine Favor %d of %d, a night brings back %d |
-| `mods/travel.c:490` | nobody needs rest |
-| `mods/travel.c:507` | 20:00: the party makes camp (the campfire under the clock). A night in camp lasts until 5:00. |
-| `mods/travel.c:508` | The party makes camp before 20:00 (the campfire under the clock): the journey ahead would run past it. |
-| `mods/travel.c:517` | Travel there |
-| `mods/travel.c:547` | a long step ahead |
-| `mods/travel.c:595` | Travel stopped: the party could get no further along this route. |
-| `mods/travel.c:674` | the river acted as a wall |
-| `mods/travel.c:759` | the marked place |
+| `mods/travel.c:104` | rough ground |
+| `mods/travel.c:356` | No route there from here. |
+| `mods/travel.c:382` | how far is it |
+| `mods/travel.c:510` | member %d: Strength %d of %d |
+| `mods/travel.c:513` | member %d: Divine Favor %d of %d, a night brings back %d |
+| `mods/travel.c:515` | nobody needs rest |
+| `mods/travel.c:532` | 20:00: the party makes camp (the campfire under the clock). A night in camp lasts until 5:00. |
+| `mods/travel.c:533` | The party makes camp before 20:00 (the campfire under the clock): the journey ahead would run past it. |
+| `mods/travel.c:542` | Travel there |
+| `mods/travel.c:572` | a long step ahead |
+| `mods/travel.c:620` | Travel stopped: the party could get no further along this route. |
+| `mods/travel.c:699` | the river acted as a wall |
+| `mods/travel.c:784` | the marked place |
 | `mods/war.c:98` | pics\gate4.pic: No such file |
 | `mods/war.c:147` | ...hidden option |
 | `mods/ways.c:110` | left without orders |

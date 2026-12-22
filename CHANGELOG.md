@@ -1,15 +1,18 @@
 # Darklands+ changelog
 
-## Next (not yet released)
+## 1.6.1
 
-**Added**
+What changed since 1.6.
 
-- **Horses speed travel:** with everyone on a horse or mule, the party covers roads and open ground a third faster; woods, forests, marsh, hills and mountains take as long as on foot. Go to and auto-travel plan with the same speeds. On by default, off in Full Original; F12 > Settings > Travel.
+**New**
+
+- **Horses speed up travel.** When everyone in the party has a horse or mule, roads and open ground take a third less time. Woods, forests, marsh, hills and mountains take as long as on foot. On by default (off in Full Original); the switch is F12 > Settings > Travel > Horses speed travel. In the original, horses never made the party faster.
+- **Your pace on the travel map.** The left margin shows the ground you are on, how many minutes a step takes there, and why: on foot, mounted, or with a saint's help. Point at it for more.
 
 **Fixed**
 
-- **Riding's description at character creation no longer promises faster travel.** Horses never made the party travel faster: the game notes whether everyone is mounted and never uses it. Riding counts in chases, flights and other tests on horseback in the cards.
-- **New encounters no longer stop the game** when Darklands+ is installed in a folder of its own rather than in the game's folder. The new encounters' texts were then never put where the game reads them, so the first one to come up ended the game with an error (GitHub issue 48). If those texts can't be written anywhere, the new encounters are left out, with a line in the log, instead of stopping the game.
+- **New encounters no longer stop the game** when Darklands+ is in a folder of its own instead of the game's folder (issue #48).
+- **The Riding skill's description** at character creation promised faster travel, which the skill never gave. It now says what Riding does: chases, escapes and other tests on horseback.
 
 ## 1.6
 

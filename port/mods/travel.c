@@ -80,6 +80,31 @@ int travel_horse_minutes(int terrain, int minutes, int mounted)
     int m = (minutes * 2 + 1) / 3;
     return m < 1 ? 1 : m;
 }
+/* the pace where the party stands, for the margin (his ask, 2026-12-18): the minutes of a step on this tile as the
+   game will count them (the saints' speed and the horses' with them), and the parts that make it. 0: not out on
+   the map */
+int travel_pace_now(int *terrain, int *on_foot, int *saint_pct, int *mounted)
+{
+    int x, y;
+    if ((s16)g_rw(G_CUR_LOC) >= 0 || !travel_party_at(&x, &y)) return 0;
+    int t = travel_terrain(x, y);
+    if (t < 0) return 0;
+    int a, w; sainttexts_speeds(&a, &w);
+    int base = minutes_base(t), sm = sainttexts_scale(t, base, a, w), h = travel_horses_fast();
+    *terrain = t; *on_foot = base; *mounted = h;
+    *saint_pct = sm != base ? (w > a && sm != sainttexts_scale(t, base, a, 0) ? w : a) : 0;
+    return travel_horse_minutes(t, sm, h);
+}
+const char *travel_terrain_word(int t)
+{
+    switch (t) {
+    case 4: case 5: return "marsh";        case 6: case 7: return "woods";     case 8: case 9: return "farmland";
+    case 10: case 11: return "plains";     case 12: case 13: case 14: case 15: return "forest";
+    case 16: case 17: return "pinewood";   case 18: case 19: return "hills";   case 20: case 21: case 22: case 23: return "mountains";
+    case 24: return "the road";            case 1: case 2: case 3: return "rough ground";
+    default: return "open ground";
+    }
+}
 static void horse_step_hook(void)                 /* s030 1462:2ac8 (terrain): the minutes of one step on the map */
 {
     int t = (s16)rw(SS, (u16)(SP + 4));

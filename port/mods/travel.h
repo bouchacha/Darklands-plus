@@ -34,6 +34,8 @@ int travel_camp_needed(void);                /* travel.camp_at_8: a member short
 int travel_party_mounted(void);                     /* everyone up and about has a horse or mule (the game's party_get(5)) */
 int travel_horses_fast(void);                       /* rules.horses_speed on and the party mounted */
 int travel_horse_minutes(int terrain, int minutes, int mounted);   /* a step's minutes with the horses' speed */
+int travel_pace_now(int *terrain, int *on_foot, int *saint_pct, int *mounted);   /* a step's minutes here (0: not on the map) */
+const char *travel_terrain_word(int terrain);       /* "the road", "forest"... */
 #ifdef __cplusplus
 }
 #endif

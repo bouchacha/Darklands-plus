@@ -1226,3 +1226,8 @@ covered and found, and what it could not check.
   (travel_party_mounted: every member of status 1 with a type-108 item; with the shared pack, as many mounts as members,
   which horses_even hands out before the game asks), so the world map's planner can ask outside the game's code. Open
   ground: terrain 0, 8-11, 24 and up (plains, farmland, roads, fords, bridges, sites); 1-7 and 12-23 unchanged.
+- 2026-12-21, the pace in the left margin (his ask of 2026-12-18): travel_pace_now gives the minutes of a step where the
+  party stands through the same functions as the game's step and the planner. Tried in a session (DKSAVE12, from
+  Dortmund to place 24): 8136 minutes planned on foot, 5544 with four horses, arrival after 89 hours, minutes cut
+  only on terrain 8, 10, 24, 27 and 29; the step function asked directly gives road 6 -> 4 with four mounts for four
+  members (6 with three), forest 18, marsh 50 and hills 20 unchanged.
