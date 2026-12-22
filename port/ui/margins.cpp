@@ -953,6 +953,7 @@ static void night_streets(bool night)
 }
 
 void ui_draw_daynight(ImDrawList *dl, ImVec2 c, float rd, float hour, bool rim);   /* ui/hourglass.cpp */
+#include "pacemock.inc"
 extern "C" void ui_margins(void)
 {
     if (game_mode() == GM_OTHER || !ui_font_overlay) return;
@@ -961,6 +962,7 @@ extern "C" void ui_margins(void)
     ImGuiIO &io = ImGui::GetIO();
     float x0, y0, x1, y1; plat_game_to_win(0, 0, &x0, &y0); plat_game_to_win(320, 200, &x1, &y1);
     float left = x0, right = io.DisplaySize.x - x1;
+    pace_mock_map();
     order_bar(x0 + (x1 - x0) * 60 / 320, x1, y1, !ui_margins_on || right < 150);   /* (the field: right of the party's panel; Resume at the top of the right margin when there is one) */
     if (!ui_margins_on) return;
     if (left < 150 && right < 150) return;
@@ -1023,7 +1025,8 @@ extern "C" void ui_margins(void)
         static std::string where; static bool where_read = false;
         if (tables || !where_read) { where = place_name(); where_read = tables; }
         if (!(right >= 150 && right_shows_place())) ImGui::TextWrapped("%s", where.c_str());   /* (else the right margin names it) */
-        if (gm == GM_MAP && !config_get_int("original", 0)) {     /* the pace out on the map: a step's minutes and why */
+        if (int pmk = config_get_int("mock.pace", 0)) { if (gm == GM_MAP) { ImGui::PushFont(ui_font_text ? ImGui::GetFont() : ImGui::GetFont()); pace_mock_margin(pmk); ImGui::PopFont(); } }
+        else if (gm == GM_MAP && !config_get_int("original", 0)) {     /* the pace out on the map: a step's minutes and why */
             int t, foot, sp, mtd, m = travel_pace_now(&t, &foot, &sp, &mtd);
             if (m > 0) {
                 ImGui::TextWrapped("Pace on %s: %d min a step", travel_terrain_word(t), m);
