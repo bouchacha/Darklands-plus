@@ -7,7 +7,7 @@ What changed since 1.6.
 **New**
 
 - **Horses speed up travel.** When everyone in the party has a horse or mule, roads and open ground take a third less time. Woods, forests, marsh, hills and mountains take as long as on foot. On by default (off in Full Original); the switch is F12 > Settings > Travel > Horses speed travel. In the original, horses never made the party faster.
-- **Your pace on the travel map.** The left margin shows the ground you are on, how many minutes a step takes there, and why: on foot, mounted, or with a saint's help. Point at it for more.
+- **Your pace on the travel map,** in pictures: a horse when everyone is mounted (a boot when not), the ground you are on, and how many minutes a step takes there, green when faster than on foot. Point at it for more. It sits in the left margin; F12 > Settings > Travel > Pace on the travel map can put it on the map itself, under the campfire, or turn it off.
 
 **Fixed**
 

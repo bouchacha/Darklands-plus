@@ -18,6 +18,7 @@
 #include "richtext.h"
 #include "pstone.h"
 #include "teachersui.h"
+#include "pace.h"
 #include "ordericons.h"
 #include "ui.h"
 extern "C" {
@@ -1023,27 +1024,7 @@ extern "C" void ui_margins(void)
         static std::string where; static bool where_read = false;
         if (tables || !where_read) { where = place_name(); where_read = tables; }
         if (!(right >= 150 && right_shows_place())) ImGui::TextWrapped("%s", where.c_str());   /* (else the right margin names it) */
-        if (gm == GM_MAP && !config_get_int("original", 0)) {     /* the pace out on the map: a step's minutes and why */
-            int t, foot, sp, mtd, m = travel_pace_now(&t, &foot, &sp, &mtd);
-            if (m > 0) {
-                ImGui::TextWrapped("Pace on %s: %d min a step", travel_terrain_word(t), m);
-                bool hov = item_hovered();
-                std::string why = mtd ? (travel_horse_minutes(t, foot, 1) != foot ? "Mounted: a third less time" : "Mounted: no gain here") : "On foot";
-                if (sp) why += ", a saint's help: " + std::to_string(sp) + "% faster";
-                ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-                ImGui::TextWrapped("%s", why.c_str());
-                ImGui::PopStyleColor();
-                hov = hov || item_hovered();
-                if (hov) {
-                    std::string tip = "The time one step on the map takes here: " + std::to_string(foot) + " minutes on foot";
-                    if (m != foot) tip += ", " + std::to_string(m) + " now";
-                    tip += ".\nRoads are quickest; marsh, pinewood and mountains slowest.";
-                    if (config_get_int("rules.horses_speed", 1)) tip += "\nWith a horse or mule for everyone, roads and open ground take a third less time (woods, forests, marsh, hills and mountains as on foot).";
-                    tip += "\nA saint's help can make every step quicker.";
-                    margin_tip(tip.c_str());
-                }
-            }
-        }
+        if (gm == GM_MAP) ui_pace_row();                          /* the pace out on the map (ui/pace.cpp) */
         ImGui::Separator();
         tasks_section(tables);
         {   /* the hints, at the foot of the margin (always in the same place) */

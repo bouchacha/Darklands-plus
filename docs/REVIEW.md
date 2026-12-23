@@ -1231,3 +1231,8 @@ covered and found, and what it could not check.
   Dortmund to place 24): 8136 minutes planned on foot, 5544 with four horses, arrival after 89 hours, minutes cut
   only on terrain 8, 10, 24, 27 and 29; the step function asked directly gives road 6 -> 4 with four mounts for four
   members (6 with three), forest 18, marsh 50 and hills 20 unchanged.
+- 2026-12-22, the pace in pictures (his choice of three layouts drawn in the game): ui/pace.cpp has both, map.pace chooses
+  (off, the row of roundels in the left margin, the badge under the campfire); the lines of text went from margins.cpp.
+  The horse is the inventory's own head (the mounts' picture), a saint's help the travel roundel of the blessings, so no
+  picture means two things. travel_mounts counts the mounts once, for the rule and for the "3/4". A click on the badge is
+  not the map's (overlay.cpp), and it takes the campfire's place while that is hidden.

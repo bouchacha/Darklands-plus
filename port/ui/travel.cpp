@@ -125,6 +125,7 @@ extern "C" void travel_camp_button(void)
         ImGui::EndTooltip();
     }
 }
+extern "C" float travel_camp_up(void) { return game_mode() == GM_MAP ? camp_up : 0; }   /* (the pace's badge moves up with it, ui/pace.cpp) */
 extern "C" int travel_camp_click(int x, int y)
 {
     if (ImGui::GetFrameCount() - camp_frame > 2) return 0;

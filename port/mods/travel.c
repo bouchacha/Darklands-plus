@@ -58,20 +58,20 @@ static int minutes(int t) { return travel_horse_minutes(t, sainttexts_scale(t, m
    a third less time; woods, forests, marsh, hills, mountains and the like as on foot. "Everyone mounted" is the
    game's own test (party_get(5): every member up and about with a horse or mule; with the shared pack the spares
    are handed out first, mods/pack.c horses_even), counted here from the items so the planner can ask too. */
-int travel_party_mounted(void)
+void travel_mounts(int *have, int *need)
 {
-    int need = 0, have = 0, each = 1, shared;
+    int n = 0, all = 0, with = 0, shared;
     { int sheetview_shared(void); shared = sheetview_shared(); }
     for (int m = 0; m < 5; m++) {
         if (!gm_member_present(m) || gm_member_status(m) != 1) continue;
-        need++;
+        n++;
         int h = 0;
         for (int i = 0; i < gm_item_count(m); i++) { GmItem g; if (gm_item(m, i, &g) && g.type == 108) h += g.count > 0 ? g.count : 1; }
-        if (!h) each = 0;
-        have += h;
+        all += h; with += h > 0;
     }
-    return need && (shared ? have >= need : each);
+    *need = n; *have = !shared ? with : all < n ? all : n;
 }
+int travel_party_mounted(void) { int have, need; travel_mounts(&have, &need); return need && have >= need; }
 int travel_horses_fast(void) { return config_get_int("rules.horses_speed", 1) && !config_get_int("original", 0) && travel_party_mounted(); }
 static int horse_ground(int t) { return !(t >= 1 && t <= 7) && !(t >= 12 && t <= 23); }   /* (open ground and roads) */
 int travel_horse_minutes(int terrain, int minutes, int mounted)
