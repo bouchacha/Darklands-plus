@@ -1,8 +1,8 @@
 # Darklands+ changelog
 
-## 1.6.1
+## 1.6.2
 
-What changed since 1.6.
+What changed since 1.6.1.
 
 **New**
 
@@ -11,8 +11,15 @@ What changed since 1.6.
 
 **Fixed**
 
-- **New encounters no longer stop the game** when Darklands+ is in a folder of its own instead of the game's folder (issue #48).
 - **The Riding skill's description** at character creation promised faster travel, which the skill never gave. It now says what Riding does: chases, escapes and other tests on horseback.
+
+## 1.6.1
+
+What changed since 1.6.
+
+**Fixed**
+
+- **New encounters no longer stop the game** when Darklands+ is in a folder of its own instead of the game's folder (issue #48).
 
 ## 1.6
 
